@@ -1,15 +1,10 @@
 # Pocket Arcade
 
-Read the project brief and pinned source files in README.md. Treat the original repositories as read-only references. Work in this repository only.
+Crossword, Memory and Jotto run in the browser with keyboard and touch controls.
 
-## First review
+Use Node 24 and pnpm 10.24.0 with React 19, TypeScript 5.9, Vite 8 and Vitest 4.
 
-Trace the existing rules and propose the game picker and one playable loop per game. Start with Crossword. Check board edges, turn changes and the last tiles. Cover timer cleanup on replay in Memory and repeated letters in Jotto. Verify word-list attribution before redistribution.
+Run `pnpm check` for lint, unit tests, type checking and a production build.
+Then run `pnpm test:e2e` against that build with Playwright Chromium.
 
-Present the proposed scope, the behaviour to preserve and the main user flow for review before implementation, unless the owner explicitly asks you to proceed.
-
-## Migration
-
-- Port selected behaviour with its tests and attribution. Keep credentials, personal data, local settings and old build outputs out of the repository.
-- Check the main flow on desktop and mobile. Document the commands and actual verification results when the implementation is ready.
-- Leave deployment, visibility changes and removal of old repositories to the owner’s separate cleanup step.
+No new games, accounts or servers.
