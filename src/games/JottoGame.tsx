@@ -33,6 +33,8 @@ export default function Jotto(game: GameProps) {
         /^[a-z]{5}$/i.test(value) ? 'Not in the word list.' : 'Enter five letters from A to Z.',
       )
       field.current?.focus()
+      field.current?.select()
+      setCaret(0)
       return
     }
     if (next.won && (!best || count + 1 < best)) saveSetting('jotto', String(count + 1))
