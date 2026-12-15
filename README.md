@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local URL printed by Vite. The entry points are the shelf, `#crossword`, `#memory` and `#jotto`. Reloading starts fresh. Sound preferences, best Memory score and fewest successful Jotto guesses can persist in this browser. There is no saved round or telemetry.
+Open the local URL printed by Vite. The entry points are the shelf, `#crossword`, `#memory` and `#jotto`. Browser Back and Forward between games and the shelf end the current round immediately. Use the in-game back arrow for an exit confirmation during play. Reloading starts fresh. Sound preferences, best Memory score and fewest successful Jotto guesses can persist in this browser. There is no saved round or telemetry.
 
 ## Play
 

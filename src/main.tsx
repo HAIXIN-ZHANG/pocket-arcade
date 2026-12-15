@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, StrictMode, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowLeft,
@@ -66,7 +66,6 @@ const games = {
   },
 }
 type Id = keyof typeof games
-type Entry = { index: number; fromLobby: boolean }
 type Panel = 'About' | 'Credits' | 'Rules' | 'Restart' | 'Leave'
 const ids = Object.keys(games) as Id[]
 function route() {
@@ -101,8 +100,6 @@ function tone(type: 'click' | 'win' | 'miss' = 'click') {
 
 function App() {
   const [id, open] = useState(route)
-  const entry = useRef<Entry>(history.state?.arcade ?? { index: 0, fromLobby: false })
-  const returning = useRef(false)
   const [panel, show] = useState<Panel | null>(null)
   const [active, activity] = useState(false)
   const [session, newSession] = useState(0)
@@ -119,50 +116,34 @@ function App() {
     document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
   }, [current, session])
   useEffect(() => {
-    if (!history.state?.arcade)
-      history.replaceState({ ...history.state, arcade: entry.current }, '')
-
+    // Mark direct links too, so returning to one never implies a preceding shelf.
+    if (id && !history.state) history.replaceState({ fromLobby: false }, '')
     function change(event: PopStateEvent) {
-      const previous = entry.current
-      // A manually entered fragment creates an unmarked entry after the current one.
-      const target: Entry = event.state?.arcade ?? { index: previous.index + 1, fromLobby: !id }
-      if (!event.state?.arcade) history.replaceState({ ...event.state, arcade: target }, '')
       const next = route()
-      const confirmed = returning.current && !next
-      returning.current = false
-      if (
-        next !== id &&
-        active &&
-        !confirmed &&
-        (panel === 'Leave' || !window.confirm('Leave this game? Your current round will be lost.'))
-      ) {
-        // Undo the traversal without truncating Forward or remounting the game.
-        history.go(previous.index - target.index)
-        return
-      }
-      entry.current = target
       if (next === id) return
+      // A manually entered game fragment can also originate on the shelf.
+      if (!id && next && !event.state) history.replaceState({ fromLobby: true }, '')
       show(null)
       activity(false)
       open(next)
     }
+    window.addEventListener('popstate', change)
+    return () => window.removeEventListener('popstate', change)
+  }, [id])
+
+  useEffect(() => {
+    if (!active) return
     function unload(event: BeforeUnloadEvent) {
-      if (returning.current) return
       event.preventDefault()
       event.returnValue = true
     }
-    window.addEventListener('popstate', change)
-    if (active) window.addEventListener('beforeunload', unload)
-    return () => {
-      window.removeEventListener('popstate', change)
-      window.removeEventListener('beforeunload', unload)
-    }
-  }, [id, active, panel])
+    window.addEventListener('beforeunload', unload)
+    return () => window.removeEventListener('beforeunload', unload)
+  }, [active])
 
   function navigate(next: Id) {
     sound()
-    entry.current = { index: entry.current.index + 1, fromLobby: true }
-    history.pushState({ arcade: entry.current }, '', '#' + next)
+    history.pushState({ fromLobby: true }, '', '#' + next)
     open(next)
   }
   function replay() {
@@ -172,10 +153,8 @@ function App() {
     sound()
   }
   function exit() {
-    if (returning.current) return
     sound()
-    if (entry.current.fromLobby) {
-      returning.current = true
+    if (history.state?.fromLobby) {
       history.back()
       return
     }
