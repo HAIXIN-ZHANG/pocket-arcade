@@ -5,6 +5,7 @@ import raw from 'arcade-words.txt?raw'
 const dict = new Set(['cat', 'bat', 'at', 'a'])
 it('includes the playable dictionary and 100 tiles covering A to Z', () => {
   const list = new Set(raw.split('\n'))
+  expect([...list].every((w) => /^[a-z]{2,15}$/.test(w))).toBe(true)
   for (const w of ['cat', 'bat', 'at', 'arcade']) expect(list.has(w)).toBe(true)
   expect(makeBag()).toHaveLength(100)
   expect(new Set(makeBag()).size).toBe(26)

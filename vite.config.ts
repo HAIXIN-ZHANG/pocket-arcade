@@ -17,7 +17,7 @@ export default defineConfig({
   base: './',
   resolve: {
     alias: [
-      { find: /^arcade-words[.]txt/, replacement: dictionary },
+      { find: /^arcade-words[.]txt/, replacement: wordFile('words', /^[a-z]{2,15}$/) },
       { find: /^arcade-jotto[.]txt/, replacement: wordFile('jotto', /^[a-z]{5}$/) },
     ],
   },
