@@ -1,0 +1,57 @@
+import { it, expect } from 'vitest'
+import { answers, evaluate } from '../src/games/jotto'
+import { round, tick, flip } from '../src/games/memory'
+
+it('has unique playable five-letter answers', () => {
+  expect(answers.every((a) => /^[A-Z]{5}$/.test(a))).toBe(true)
+  expect(new Set(answers).size).toBe(answers.length)
+})
+it.each([
+  ['BONES', 'PARTY', 0, false],
+  ['TRAIN', 'PARTY', 3, false],
+  ['PARKA', 'PARTY', 3, false],
+  ['ALLEY', 'APPLE', 3, false],
+  ['apple', 'APPLE', 4, true],
+  ['TRAPY', 'PARTY', 5, false],
+  ['PARTY', 'PARTY', 5, true],
+] as const)('handles %s vs %s', (guess, secret, matches, won) => {
+  expect(evaluate(guess, secret)).toEqual({ word: guess.toUpperCase(), matches, won })
+})
+it('rejects malformed guesses', () => {
+  for (const g of ['', 'A12BC', 'a aaa', 'abc', 'æøüae', 'AAAAAA'])
+    expect(evaluate(g, 'PARTY')).toBeNull()
+})
+it.each([1, 2, 3])('matches exactly two of each card at level %i', (level) => {
+  let s = round(level, 123, 0)
+  expect(s.cards).toHaveLength(4 * level * level)
+  expect(new Set(s.cards).size).toBe(2 * level * level)
+  for (const c of new Set(s.cards)) {
+    const i = s.cards.indexOf(c),
+      j = s.cards.lastIndexOf(c)
+    expect(i).not.toBe(j)
+    const first = flip(s, i, 14500)
+    expect(flip(first, i, 14500).open).toEqual([])
+    s = flip(first, j, 15000)
+    expect(flip(s, i, 15000)).toBe(s)
+  }
+  expect(s.score).toBe(123 + 2 * level ** 2 * level ** 2 * 45)
+  expect(s.phase).toBe(level === 3 ? 'won' : 'between')
+  expect(tick(s, 80000)).toBe(s)
+})
+it('locks after a mismatch', () => {
+  const s = round(1, 0, 0)
+  const mismatch = flip(
+    flip(s, 0, 10),
+    s.cards.findIndex((c) => c !== s.cards[0]),
+    100,
+  )
+  expect(flip(mismatch, 2, 100)).toBe(mismatch)
+  expect(mismatch.score).toBe(0)
+})
+it('scores the last second but rejects clicks on or after the deadline', () => {
+  const s = flip(round(1, 0, 1000), 0, 1000)
+  const other = s.cards.lastIndexOf(s.cards[0])
+  expect(flip(s, other, 60999).score).toBe(1)
+  expect(flip(s, other, 61000).score).toBe(0)
+  expect(tick(s, 90000).phase).toBe('timeout')
+})

@@ -1,12 +1,36 @@
 # Pocket Arcade
 
-Bring three small games together in one browser arcade. Players should be able to start quickly, play with touch or keyboard and return to the game picker.
+Three games for one browser. Pick a card, play with touch or keyboard, then replay or return to the shelf. The app uses React, TypeScript and Vite. All runtime assets are served from the same origin. No API server or account is needed.
 
-## Migration plan
+## Run locally
 
-This repository contains the initial brief. Implementation and verification are pending.
+Use Node 24 and pnpm 10.24.0. Install dependencies in this directory.
 
-The proposed stack is React, TypeScript and Vite with local game state. Use original visuals and keep the games independent of local API servers.
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open the local URL printed by Vite. The entry points are the shelf, `#crossword`, `#memory` and `#jotto`. Reloading starts fresh. Sound preferences, best Memory score and fewest successful Jotto guesses can persist in this browser. There is no saved round or telemetry.
+
+## Play
+
+- **Crossword** is a two-player word building game on one device. Place the next tile on an empty square. On touch, select a cell and confirm the preview. On desktop, click or use the arrow keys with Enter or Space. On narrow screens use the zoom control and pan the board. Player A starts. After seven placements the turn changes. The final two tiles go to A. Only the full contiguous run through the new tile in each direction counts. Valid words of at least two letters earn their length, with both directions scored independently. A zero-point move still consumes a tile. Highest score after 100 moves wins.
+- **Memory** starts on an explicit button press. Tap or use arrows and Space. Select the first card again to close it. A mismatch locks the board for one second. Clear 2 × 2, 4 × 4 and 6 × 6 boards, with a fresh 60 seconds each and cumulative points. A pair earns the displayed remaining seconds multiplied by the level squared. Help and confirmation dialogs do not pause play.
+- **Jotto** accepts five A–Z letters, including repeats and combinations outside the dictionary. Type and press Enter. Each distinct shared letter counts once. Only exact spelling wins. Try as many times as needed or give up to reveal the answer. A local secret is hidden during normal play but can be inspected with developer tools.
+
+## Verify
+
+```sh
+pnpm check
+pnpm test:e2e
+```
+
+The first command runs ESLint, Vitest, TypeScript and a production build. The second serves that build on loopback and runs both the gameplay and navigation checks in Chromium. Gameplay screenshots go to `output/playwright/`. On a new machine without a matching browser, Playwright provides `pnpm exec playwright install chromium`. See [review notes and verification](docs/REVIEW.md) for results, intentional changes and remaining checks.
+
+## Migration and credits
+
+Only the selected behavior and test cases were ported. The [notices](public/notices.txt) ship with the build and are linked from Credits. Crossword lazy-loads the English text from [word-list 4.1.0](https://github.com/sindresorhus/word-list) (MIT), which credits [atebits/Words](https://github.com/atebits/Words) (CC0). The old JSON dictionary was omitted. Jotto uses its own small answer list. The two pixel landscape strips were generated for this project with ImageGen. The console mark and card symbols are original SVG work.
 
 ## Source map
 
