@@ -2,6 +2,17 @@ import { it, expect } from 'vitest'
 import { answers, evaluate } from '../src/games/jotto'
 import { round, tick, flip } from '../src/games/memory'
 
+import raw from 'arcade-jotto.txt?raw'
+
+const allowed = new Set(raw.split('\n'))
+it('includes every secret in the allowed five-letter words', () => {
+  expect([...allowed].every((w) => /^[a-z]{5}$/.test(w))).toBe(true)
+  expect(answers.filter((a) => !allowed.has(a.toLowerCase()))).toEqual([])
+})
+it('rejects single-letter probes', () => {
+  for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+    expect(evaluate(c.repeat(5), 'GHOST', allowed)).toBeNull()
+})
 it('has unique playable five-letter answers', () => {
   expect(answers.every((a) => /^[A-Z]{5}$/.test(a))).toBe(true)
   expect(new Set(answers).size).toBe(answers.length)
@@ -12,14 +23,14 @@ it.each([
   ['PARKA', 'PARTY', 3, false],
   ['ALLEY', 'APPLE', 3, false],
   ['apple', 'APPLE', 4, true],
-  ['TRAPY', 'PARTY', 5, false],
+  ['STARE', 'TEARS', 5, false],
   ['PARTY', 'PARTY', 5, true],
 ] as const)('handles %s vs %s', (guess, secret, matches, won) => {
-  expect(evaluate(guess, secret)).toEqual({ word: guess.toUpperCase(), matches, won })
+  expect(evaluate(guess, secret, allowed)).toEqual({ word: guess.toUpperCase(), matches, won })
 })
 it('rejects malformed guesses', () => {
   for (const g of ['', 'A12BC', 'a aaa', 'abc', 'æøüae', 'AAAAAA'])
-    expect(evaluate(g, 'PARTY')).toBeNull()
+    expect(evaluate(g, 'PARTY', allowed)).toBeNull()
 })
 it.each([1, 2, 3])('matches exactly two of each card at level %i', (level) => {
   let s = round(level, 123, 0)

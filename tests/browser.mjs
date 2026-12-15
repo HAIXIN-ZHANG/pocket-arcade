@@ -52,10 +52,13 @@ try {
       await page.screenshot({ path: `${out}/${width}-${name}.png`, fullPage: true })
     }
     await snap('lobby')
-    const wordRequests = () =>
+    const wordRequests = (name = 'words') =>
       page.evaluate(
-        () =>
-          performance.getEntriesByType('resource').filter((r) => r.name.includes('/words-')).length,
+        (key) =>
+          performance
+            .getEntriesByType('resource')
+            .filter((r) => r.name.includes('/' + key + '-') && r.name.endsWith('.txt')).length,
+        name,
       )
     assert.equal(await wordRequests(), 0)
     await click('Mute sound')
@@ -112,6 +115,7 @@ try {
     }
     const back = async () => hit(page.locator('.back-games'))
     await back()
+    assert.equal(await wordRequests('jotto'), 0)
     await click('Play Jotto')
     assert.ok(!(await page.locator('body').innerHTML()).includes('APPLE'))
     const guess = page.getByLabel('Five-letter guess')
@@ -119,6 +123,10 @@ try {
       await guess.fill(word)
       await guess.press('Enter')
     }
+    await submit('AAAAA')
+    assert.equal(await wordRequests('jotto'), 1)
+    await visible('Not in the word list.')
+    assert.equal(await page.locator('tbody tr').count(), 0)
     await submit('x')
     await visible('Enter five letters from A to Z.')
     for (const word of ['BONES', 'TRAIN', 'PARKA']) await submit(word)
@@ -129,7 +137,7 @@ try {
     assert.equal(await page.locator('.letters .cursor').textContent(), 'E')
     await click('Submit guess')
     assert.equal(await page.locator('tbody b').first().textContent(), '3')
-    await submit('PEPLA')
+    await submit('MAPLE')
     assert.equal(await page.locator('tbody b').first().textContent(), '4')
     await submit('apple')
     await visible('You cracked it!')

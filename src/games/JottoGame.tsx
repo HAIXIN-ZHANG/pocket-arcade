@@ -3,6 +3,14 @@ import { ArrowRight, Pencil } from 'lucide-react'
 import { Dialog, Result, saveSetting, getSetting, type GameProps } from '../ui'
 import { answers, evaluate } from './jotto'
 
+import url from 'arcade-jotto.txt?url'
+
+const response = await fetch(url)
+if (!response.ok) throw new Error('Jotto word list unavailable')
+const allowed = new Set((await response.text()).trim().split('\n'))
+if (!answers.every((answer) => allowed.has(answer.toLowerCase())))
+  throw new Error('Incomplete Jotto word list')
+
 type Guess = NonNullable<ReturnType<typeof evaluate>>
 
 export default function Jotto(game: GameProps) {
@@ -19,9 +27,11 @@ export default function Jotto(game: GameProps) {
   const best = Number(getSetting('jotto')) || 0
   const count = guesses.length
   function submit() {
-    const next = evaluate(value, secret)
+    const next = evaluate(value, secret, allowed)
     if (!next) {
-      setError('Enter five letters from A to Z.')
+      setError(
+        /^[a-z]{5}$/i.test(value) ? 'Not in the word list.' : 'Enter five letters from A to Z.',
+      )
       field.current?.focus()
       return
     }

@@ -1,12 +1,12 @@
 Pocket Arcade
 
-Crossword uses word-list 4.1.0 by Sindre Sorhus
+Crossword and Jotto use word-list 4.1.0 by Sindre Sorhus
 https://github.com/sindresorhus/word-list
 English words sourced from atebits/Words (CC0 1.0)
 https://github.com/atebits/Words/blob/master/LICENSE
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Jotto uses a separate hand-selected list. Game rules adapted from
+Jotto uses a separate hand-selected answer list. Game rules adapted from
 HAIXIN-ZHANG/crossword-puzzle, card-game and Jotto-Game-with-jest-and-enzyme.
 Art created for Pocket Arcade with OpenAI ImageGen.
 

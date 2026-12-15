@@ -12,22 +12,23 @@ import {
 } from 'lucide-react'
 import { Pixel } from './games/Pixel'
 import Memory from './games/MemoryGame'
-import Jotto from './games/JottoGame'
 import { Dialog, getSetting, saveSetting, type GameProps } from './ui'
 import './style.css'
 
+function WordListError() {
+  return (
+    <main>
+      <p>Couldn’t load the word list.</p>
+      <button className="primary" onClick={() => location.reload()}>
+        Try again
+      </button>
+    </main>
+  )
+}
 const Crossword = lazy(() =>
-  import('./games/CrosswordGame').catch(() => ({
-    default: () => (
-      <main>
-        <p>Couldn’t load the word list.</p>
-        <button className="primary" onClick={() => location.reload()}>
-          Try again
-        </button>
-      </main>
-    ),
-  })),
+  import('./games/CrosswordGame').catch(() => ({ default: WordListError })),
 )
+const Jotto = lazy(() => import('./games/JottoGame').catch(() => ({ default: WordListError })))
 const games = {
   crossword: {
     name: 'Crossword',
@@ -58,7 +59,7 @@ const games = {
     description: 'Crack the five-letter word.',
     icon: '?',
     rules: [
-      'Type five letters and press Enter. Try as many guesses as you like. Letter combinations are allowed.',
+      'Type a five-letter English word and press Enter. Try as many guesses as you like.',
       'Each shared letter counts once, wherever it appears. If the answer were PEARL, PAPER would match four letters.',
       'Only the exact word wins. A word can contain repeated letters.',
     ],

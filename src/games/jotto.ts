@@ -3,9 +3,10 @@ export const answers =
     ' ',
   )
 
-export function evaluate(guess: string, secret: string) {
+export function evaluate(guess: string, secret: string, allowed: ReadonlySet<string>) {
   const word = guess.trim().toUpperCase()
   if (!/^[a-z]{5}$/i.test(guess.trim())) return null
+  if (!allowed.has(word.toLowerCase())) return null
   const matches = [...new Set(word)].filter((c) => secret.includes(c)).length
   return { word, matches, won: word === secret }
 }
