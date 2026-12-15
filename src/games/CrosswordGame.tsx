@@ -1,4 +1,4 @@
-import { useReducer, useState } from 'react'
+import { useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { Check, ShoppingBag, ZoomIn, ZoomOut } from 'lucide-react'
 import url from 'arcade-words.txt?url'
 import { newBoard, place, size, tiles, turn, winner } from './crossword'
@@ -19,7 +19,14 @@ export default function Crossword(game: GameProps) {
   const { scores, used, words, board, last, bag } = state
   const { player, left, inBag } = turn(used)
   const [selected, select] = useState<number | null>(null)
-  const [zoom, setZoom] = useState(false)
+  const [zoom, setZoom] = useState(() => matchMedia('(max-width: 500px)').matches)
+  const viewport = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const view = viewport.current
+    if (!zoom || !view) return
+    view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2
+    view.scrollTop = (view.scrollHeight - view.clientHeight) / 2
+  }, [zoom])
   const [hover, setHover] = useState<number | null>(null)
   const { focus, move } = useGrid(size, 112)
   const done = used === tiles
@@ -39,7 +46,7 @@ export default function Crossword(game: GameProps) {
   }
   return (
     <main className="cross-layout">
-      <div className={'board-view ' + (zoom ? 'zoom' : '')}>
+      <div ref={viewport} className={'board-view ' + (zoom && !done ? 'zoom' : '')}>
         <div
           className="board"
           role="group"
@@ -134,7 +141,7 @@ export default function Crossword(game: GameProps) {
             Place {tile}
           </button>
           <span className="touch-hint" hidden={selected !== null}>
-            Select a square, then confirm.
+            {zoom ? 'Drag to pan. Tap a square to select.' : 'Select a square, then confirm.'}
           </span>
           <div className="scene" />
         </section>

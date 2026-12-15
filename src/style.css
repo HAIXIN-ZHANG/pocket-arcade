@@ -1005,7 +1005,8 @@ td b {
     max-height: min(94vw, 510px);
   }
   .board-view.zoom .board {
-    width: 185%;
+    /* 15 touch targets of 44px, 14 gaps and the two outside borders. */
+    width: max(676px, 185%);
   }
   .board-view.zoom button {
     font-size: 23px;

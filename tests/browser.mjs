@@ -85,9 +85,38 @@ try {
     if (mobile) await cells.nth(111).tap()
     await snap('crossword')
     if (mobile) {
-      await click('Zoom in')
-      assert.ok((await cells.first().boundingBox()).width > 35)
+      const box = await cells.first().boundingBox()
+      assert.ok(box.width >= 44 && box.height >= 44)
+      const view = page.locator('.board-view')
+      const initial = await view.evaluate((el) => [el.scrollLeft, el.scrollTop])
+      assert.ok(initial.every((offset) => offset > 0))
+      const rect = await view.boundingBox()
+      const client = await page.context().newCDPSession(page)
+      const point = (delta) => ({
+        x: rect.x + rect.width / 2 - delta,
+        y: rect.y + rect.height / 2 - delta,
+      })
+      await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(0)] })
+      for (const delta of [30, 60, 90]) {
+        await client.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [point(delta)],
+        })
+      }
+      await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+      await client.detach()
+      await page.waitForFunction(([x, y]) => {
+        const el = document.querySelector('.board-view')
+        return el.scrollLeft > x && el.scrollTop > y
+      }, initial)
       await click('Zoom out')
+      assert.ok(
+        await view.evaluate(
+          (el) => el.scrollWidth === el.clientWidth && el.scrollHeight === el.clientHeight,
+        ),
+      )
+      await click('Zoom in')
+      assert.equal(await page.locator('.preview').count(), 1)
     }
     await hit(page.locator('.back-games'))
     await click('Keep playing')
