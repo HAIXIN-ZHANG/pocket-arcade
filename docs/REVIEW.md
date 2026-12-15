@@ -23,7 +23,7 @@ The production build emitted 269,870 Crossword words (2–15 letters, 2,728,187 
 | 768 × 1024 | Mouse and keyboard | Core interactions |
 | 1440 × 900 | Mouse and keyboard | Core interactions |
 
-Core interactions include selection, rules, canceled exit, replay, Jotto completion and reveal, Memory mismatch and level-transition resets, second-level pairing, return navigation and page overflow checks. Complete runs also play all 100 Crossword moves and all three Memory boards, replay and time out. Test screenshots in `output/playwright/` are ignored by Git. The two README screenshots come from a local production preview.
+Core interactions include selection, rules, canceled exit, replay, Jotto completion and reveal, Memory mismatch and level-transition resets, second-level pairing, return navigation and page overflow checks. Complete runs also play all 100 Crossword moves and all three Memory boards, replay and time out. Test screenshots in `output/playwright/` are ignored by Git. The three README screenshots come from a local production preview. The Memory capture uses a randomly shuffled second-level board.
 
 ## Known limits
 

@@ -1,14 +1,13 @@
 # Pocket Arcade
 
-<!-- Draft for owner review. -->
-
 Build words with a friend, race the clock to match cards, or solve a five-letter mystery. All three games run in your browser with touch and keyboard controls. No sign-in or game server is needed.
 
-**Demo** · [URL to be added]
-
 <p>
-  <img src="docs/lobby.png" alt="Pocket Arcade game picker on desktop" width="72%">
-  <img src="docs/memory.png" alt="Memory start screen on a phone" width="19%">
+  <img src="docs/lobby.png" alt="Pocket Arcade game picker on desktop" width="96%">
+</p>
+<p>
+  <img src="docs/jotto.png" alt="Jotto showing three guesses and their letter match counts" width="76%">
+  <img src="docs/memory.png" alt="Memory on a phone with four pairs matched in level two" width="19%">
 </p>
 
 Built with React, TypeScript and Vite. The game assets and word lists load from the same origin.
