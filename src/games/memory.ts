@@ -47,7 +47,7 @@ export function flip(round: Round, index: number, now: number): Round {
   if (s.phase !== 'playing' || s.open.length === 2 || s.matched.includes(index) || !s.cards[index])
     return s
   const first = s.open[0]
-  if (first === index) return { ...s, open: [] }
+  if (first === index) return s
   if (!s.open.length || s.cards[first] !== s.cards[index]) return { ...s, open: [...s.open, index] }
   const matched = [...s.matched, first, index]
   return {

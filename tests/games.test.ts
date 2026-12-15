@@ -30,7 +30,7 @@ it.each([1, 2, 3])('matches exactly two of each card at level %i', (level) => {
       j = s.cards.lastIndexOf(c)
     expect(i).not.toBe(j)
     const first = flip(s, i, 14500)
-    expect(flip(first, i, 14500).open).toEqual([])
+    expect(flip(first, i, 14500)).toBe(first)
     s = flip(first, j, 15000)
     expect(flip(s, i, 15000)).toBe(s)
   }
@@ -54,4 +54,11 @@ it('scores the last second but rejects clicks on or after the deadline', () => {
   expect(flip(s, other, 60999).score).toBe(1)
   expect(flip(s, other, 61000).score).toBe(0)
   expect(tick(s, 90000).phase).toBe('timeout')
+})
+it('keeps a single card open without awarding points on repeated clicks', () => {
+  const first = flip(round(1, 20, 0), 0, 10)
+  const repeated = flip(flip(first, 0, 20), 0, 30)
+  expect(repeated).toBe(first)
+  expect(repeated.open).toEqual([0])
+  expect(repeated.score).toBe(20)
 })

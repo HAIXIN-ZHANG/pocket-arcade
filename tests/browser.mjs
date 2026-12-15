@@ -144,20 +144,9 @@ try {
     await click('Play Memory')
     await click('Start game')
     const cards = page.locator('.cards button')
-    // Learn the board using only visible cards. Tapping the same card closes it.
-    const learn = async (n) => {
-      const pairs = new Map()
-      for (let i = 0; i < n; i++) {
-        const card = cards.nth(i)
-        await hit(card)
-        const name = (await card.getAttribute('aria-label')).split(', ')[1]
-        assert.notEqual(name, 'hidden')
-        if (!pairs.has(name)) pairs.set(name, [])
-        pairs.get(name).push(i)
-        await hit(card)
-      }
-      return [...pairs.values()]
-    }
+    // With the zero seed, Fisher-Yates rotates the duplicated deck by one.
+    // Matching cards are exactly half a board apart.
+    const seededPairs = (count) => Array.from({ length: count / 2 }, (_, i) => [i, i + count / 2])
     const complete = async (pairs) => {
       for (const [a, b] of pairs) {
         await hit(cards.nth(a))
@@ -173,7 +162,7 @@ try {
       await visible('Score 0')
       assert.equal(await page.locator('.face-up').count(), 0)
     }
-    const one = await learn(4)
+    const one = seededPairs(4)
     await hit(cards.nth(one[0][0]))
     await hit(cards.nth(one[1][0]))
     assert.equal(await page.locator('.face-up').count(), 2)
@@ -191,16 +180,18 @@ try {
     await page.keyboard.press('Space')
     assert.equal(await cards.nth(1).getAttribute('class'), 'face-up')
     await page.keyboard.press('Space')
-    const two = await learn(16)
+    assert.equal(await cards.nth(1).getAttribute('class'), 'face-up')
+    const two = seededPairs(16)
     await page.clock.runFor(18000)
-    await complete(two.slice(0, 2))
+    await hit(cards.nth(two[1][1]))
+    await complete([two[0]])
     await visible('Score 454')
     await snap('memory')
     if (width === 1366 || width === 390) {
       await complete(two.slice(2))
       await page.clock.runFor(1501)
       await snap('level3')
-      await complete(await learn(36))
+      await complete(seededPairs(36))
       await visible('All pairs found!')
       await click('Play again')
       await click('Start game')

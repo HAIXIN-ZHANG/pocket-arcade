@@ -48,7 +48,7 @@ const games = {
     icon: <Pixel name="Cherries" />,
     rules: [
       'Match all the pairs on each board, from 2 × 2 to 4 × 4 to 6 × 6. Each level starts with 60 seconds.',
-      'Tap a card or use the arrow keys and Space. Select the same card to turn it back. A mismatch flips back after one second.',
+      'Tap a card or use the arrow keys and Space. The first card stays open until you choose a different one. A mismatch flips back after one second.',
       'Each pair earns the remaining seconds × level squared. The timer keeps running while you read the rules.',
     ],
   },

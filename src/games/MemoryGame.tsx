@@ -24,7 +24,7 @@ function Cards({ state, onFlip }: { state: Round; onFlip: (i: number) => void })
             {...focus(i)}
             className={shown ? 'face-up' : ''}
             aria-label={`Card ${i + 1}, ${shown ? name : 'hidden'}${matched ? ', matched' : ''}`}
-            aria-disabled={matched || state.open.length === 2}
+            aria-disabled={shown || state.open.length === 2}
             onClick={() => onFlip(i)}
           >
             <span className="card-inner">
