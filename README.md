@@ -1,6 +1,17 @@
 # Pocket Arcade
 
-Three games for one browser. Pick a card, play with touch or keyboard, then replay or return to the shelf. The app uses React, TypeScript and Vite. All runtime assets are served from the same origin. No API server or account is needed.
+<!-- Draft for owner review. -->
+
+Build words with a friend, race the clock to match cards, or solve a five-letter mystery. All three games run in your browser with touch and keyboard controls. No sign-in or game server is needed.
+
+**Demo** · [URL to be added]
+
+<p>
+  <img src="docs/lobby.png" alt="Pocket Arcade game picker on desktop" width="72%">
+  <img src="docs/memory.png" alt="Memory start screen on a phone" width="19%">
+</p>
+
+Built with React, TypeScript and Vite. The game assets and word lists load from the same origin.
 
 ## Run locally
 
@@ -26,18 +37,10 @@ pnpm check
 pnpm test:e2e
 ```
 
-The first command runs ESLint, Vitest, TypeScript and a production build. The second serves that build on loopback and runs both the gameplay and navigation checks in Chromium. Gameplay screenshots go to `output/playwright/`. On a new machine without a matching browser, Playwright provides `pnpm exec playwright install chromium`. See [review notes and verification](docs/REVIEW.md) for results, intentional changes and remaining checks.
+The first command runs ESLint, Vitest, TypeScript and a production build. The second serves that build on loopback and runs both the gameplay and navigation checks in Chromium. Gameplay screenshots go to `output/playwright/`. On a new machine without a matching browser, Playwright provides `pnpm exec playwright install chromium`. See [verification and known limits](docs/REVIEW.md) for coverage and results.
 
 ## Migration and credits
 
-Only the selected behavior and test cases were ported. The [notices](public/notices.txt) ship with the build and are linked from Credits. Crossword lazy-loads the English text from [word-list 4.1.0](https://github.com/sindresorhus/word-list) (MIT), which credits [atebits/Words](https://github.com/atebits/Words) (CC0). The old JSON dictionary was omitted. Jotto uses its own small answer list. The two pixel landscape strips were generated for this project with ImageGen. The console mark and card symbols are original SVG work.
+Adapted from my earlier exercises.
 
-## Source map
-
-Each link opens a file at the revision selected for review. Private repositories require access.
-
-| Area | Source | What to review |
-| --- | --- | --- |
-| Crossword | [crossword-puzzle](https://github.com/HAIXIN-ZHANG/crossword-puzzle/blob/3f0d110cff8864f813476a1974b33edfd2f626fc/src/pages/gameBoard/Board.tsx) | Keep the 15 × 15 board, 100 tiles, two players and seven-tile turns. Check word scoring in both directions. |
-| Memory | [card-game](https://github.com/HAIXIN-ZHANG/card-game/blob/d7451abfad3626eec069aa3fac2a09d8e6cf188d/script.js) | Preserve the three board sizes, one-minute rounds and time-based scoring. |
-| Jotto | [Jotto-Game-with-jest-and-enzyme](https://github.com/HAIXIN-ZHANG/Jotto-Game-with-jest-and-enzyme/blob/16d93717e8698ecfa7b05c053393237bdcb6302d/src/helpers/index.js) | Count shared distinct letters. Pick the secret word locally and keep it hidden during play. |
+The [notices](public/notices.txt) ship with the build and are linked from Credits. Crossword and Jotto load separate word lists built from [word-list 4.1.0](https://github.com/sindresorhus/word-list) (MIT), which credits [atebits/Words](https://github.com/atebits/Words) (CC0). Jotto draws its answers from a smaller hand-picked set. The two pixel landscape strips were generated for this project with ImageGen. The console mark and card symbols are original SVG work.
