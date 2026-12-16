@@ -31,6 +31,10 @@ Open the local URL printed by Vite. The entry points are the shelf, `#crossword`
 - **Memory** starts on an explicit button press. Tap or use arrows and Space. The first card stays open until you choose a different one. A mismatch locks the board for one second. Clear 2 × 2, 4 × 4 and 6 × 6 boards, with a fresh 60 seconds each and cumulative points. A pair earns the displayed remaining seconds multiplied by the level squared. Help and confirmation dialogs do not pause play.
 - **Jotto** accepts five-letter English words from a separate local word list. Repeated letters are allowed. Type and press Enter. Each distinct shared letter counts once. Only exact spelling wins. Try as many times as needed or give up to reveal the answer. A local secret is hidden during normal play but can be inspected with developer tools.
 
+## GitHub Pages
+
+Every push to `main` runs `pnpm check`. Once lint, unit tests, type checking and the build pass, [GitHub Actions](https://github.com/HAIXIN-ZHANG/pocket-arcade/actions/workflows/pages.yml) publishes `dist/` to GitHub Pages. Each game has a direct link, so you can share [Crossword](https://haixin-zhang.github.io/pocket-arcade/#crossword), [Memory](https://haixin-zhang.github.io/pocket-arcade/#memory) or [Jotto](https://haixin-zhang.github.io/pocket-arcade/#jotto).
+
 ## Verify
 
 ```sh
