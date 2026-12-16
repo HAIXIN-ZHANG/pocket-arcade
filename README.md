@@ -1,5 +1,7 @@
 # Pocket Arcade
 
+**[Play Pocket Arcade](https://haixin-zhang.github.io/pocket-arcade/)**
+
 Build words with a friend, race the clock to match cards, or solve a five-letter mystery. All three games run in your browser with touch and keyboard controls. No sign-in or game server is needed.
 
 <p>

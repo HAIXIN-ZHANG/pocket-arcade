@@ -2,7 +2,7 @@
 
 ## Verification
 
-Tested locally on 15 December 2026 at `1d14279` with Node 24.14.1, pnpm 10.24.0 and Playwright 1.61.0 on macOS.
+Tested locally on 15 December 2026 at `0925c88` with Node 24.14.1, pnpm 10.24.0 and Playwright 1.61.0 on macOS.
 
 | Command | Exit code | Observed result |
 | --- | --- | --- |
