@@ -196,7 +196,7 @@ function App() {
     content = (
       <>
         <p>
-          Built from Haixin Zhang’s original Crossword, card game and Jotto projects. Pixel
+          Built from Jason (Haixin) Zhang’s original Crossword, card game and Jotto projects. Pixel
           landscapes created with ImageGen.
         </p>
         <p>
